@@ -1,0 +1,42 @@
+{
+  "name": "dsh-plugin-nvidia-sync",
+  "version": "0.1.0",
+  "description": "NVIDIA 免费模型同步插件：每日定时拉取 NVIDIA 免费模型，并发测速验证，达标模型写入 settings.yaml",
+  "private": false,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./engine": "./lib/engine.mjs"
+  },
+  "scripts": {
+    "test": "node --test 'tests/*.test.mjs'"
+  },
+  "license": "MIT",
+  "files": [
+    "lib",
+    "README.md",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "nvidia",
+    "model-sync",
+    "speed-test"
+  ]
+}
